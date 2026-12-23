@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>acertei. o presente</title>
+<meta name="claude:search" content="Quiz ilustrado em português que descobre o presente que combina com uma pessoa. Cada resposta entra numa caixa de presente com rosto, que vai sendo embrulhada; no fim a pessoa puxa o laço e vê o perfil, os presentes e um bilhete. Tem também um teste sobre si, um sobre o jeito de dar presente e um desafio entre amigos. Quiz de personalidade, teste de presente.">
+<meta name="description" content="Responde um minutinho sobre quem vai ganhar, puxa o laço e descobre o presente que é a cara dessa pessoa.">
+<meta name="theme-color" content="#FFD66B">
+<meta property="og:title" content="Será que você conhece essa pessoa tão bem assim?">
+<meta property="og:description" content="Um minutinho de perguntas, um laço pra puxar e o presente que é a cara dela.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://acertei.peneiragrupos.com.br/">
+<meta property="og:site_name" content="acertei.">
+<meta property="og:image" content="https://acertei.peneiragrupos.com.br/capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://acertei.peneiragrupos.com.br/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%231F1A17' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='5' y='13' width='22' height='16' rx='3' fill='%23F2583E'/%3E%3Crect x='3' y='8' width='26' height='7' rx='2.500' fill='%23F2583E'/%3E%3Cpath d='M16 8C13 1 5 2 7 6c1 2 5 2 9 2zM16 8c3-7 11-6 9-2-1 2-5 2-9 2z' fill='%23FFC93C'/%3E%3C/g%3E%3Ccircle cx='12' cy='21' r='2' fill='%231F1A17'/%3E%3Ccircle cx='20' cy='21' r='2' fill='%231F1A17'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <button type="button" class="logo" id="logo" aria-label="acertei. Voltar ao início"><span id="logo-caixa" aria-hidden="true"></span><span translate="no">acertei.</span></button>
+  <div class="topo-dir">
+    <span id="contagem" class="contagem" hidden></span>
+    <button type="button" class="redondo" id="voltar" aria-label="Voltar uma pergunta" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="redondo" id="som" aria-label="Ligar os sons" aria-pressed="false"><span>Liga o som</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="onda" d="M16.500 9c1.700 1.700 1.700 4.300 0 6M19 6.500c3 3 3 8 0 11"/><path class="mudo" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button>
+  </div>
+</header>
+<main id="palco" tabindex="-1"></main>
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+<div id="voo" aria-hidden="true"></div>
+<noscript><p style="padding:24px">Este quiz precisa do JavaScript ligado pra funcionar.</p></noscript>
+<script src="js/desenhos.js"></script>
+<script src="js/conteudo.js"></script>
+<script src="js/links.js"></script>
+<!-- um quiz por arquivo: criou, põe aqui e ele aparece na página -->
+<script src="quizzes/grupo-da-familia.js"></script>
+<script src="quizzes/presenteador.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
