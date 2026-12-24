@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cabe Mais Um, o joguinho do acertei.</title>
+<meta name="claude:search" content="Joguinho de um toque em português pra celular. Pacotes de presente com cara e personalidade caem dentro de uma caixa de papelão falante; dois iguais que se encostam viram o próximo dos nove personagens, uma meia de vez em quando só atrapalha, e o jogo acaba quando não cabe mais ninguém. Cores quentes, contorno grosso, sons engraçados. Jogo de juntar, merge game, estilo jogo da melancia.">
+<meta name="description" content="Dois iguais viram outro. A caixa jura que cabe mais um. Até onde você chega?">
+<meta property="og:title" content="Cabe Mais Um. Duvido você fazer caber.">
+<meta property="og:description" content="Dois iguais viram outro. A caixa jura que cabe mais um. Até onde você chega?">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://acertei.peneiragrupos.com.br/jogo/">
+<meta property="og:site_name" content="acertei.">
+<meta property="og:image" content="https://acertei.peneiragrupos.com.br/jogo/capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://acertei.peneiragrupos.com.br/jogo/">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FFD66B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%231F1A17' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='5' y='13' width='22' height='16' rx='3' fill='%23F2583E'/%3E%3Crect x='3' y='8' width='26' height='7' rx='2.500' fill='%23F2583E'/%3E%3Cpath d='M16 8C13 1 5 2 7 6c1 2 5 2 9 2zM16 8c3-7 11-6 9-2-1 2-5 2-9 2z' fill='%23FFC93C'/%3E%3C/g%3E%3Ccircle cx='12' cy='21' r='2' fill='%231F1A17'/%3E%3Ccircle cx='20' cy='21' r='2' fill='%231F1A17'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="tela" aria-label="Caixa do jogo. Setas movem, espaço solta."></canvas>
+<header>
+  <div class="placar"><b id="pontos">0</b><span id="recorde"></span></div>
+  <div class="depois" id="depois"><span>depois</span><canvas id="prox" width="96" height="96" aria-hidden="true"></canvas></div>
+  <button type="button" id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="onda" d="M16.500 9c1.700 1.700 1.700 4.300 0 6M19 6.500c3 3 3 8 0 11"/><path class="mudo" d="M17 9.500l5 5M22 9.500l-5 5"/></svg><span></span></button>
+</header>
+<div id="capa"><p class="marca">acertei.</p><h1>Cabe <br>mais um</h1><div class="conta" aria-hidden="true"><canvas width="112" height="112" data-k="0"></canvas><i>+</i><canvas width="112" height="112" data-k="0"></canvas><i>=</i><canvas width="136" height="136" data-k="1"></canvas></div><p id="chama">Toca pra soltar</p></div>
+<p id="fala"></p>
+<div id="pausa" hidden><div><h2>Pausa</h2><p>Ninguém se mexeu. Eu fiquei de olho.</p><button type="button" class="bt forte">Continuar</button></div></div>
+<section id="fim" hidden role="dialog" aria-labelledby="fim-t">
+  <div class="cartao">
+    <canvas id="fim-boneco" width="440" height="400" aria-hidden="true"></canvas>
+    <h2 id="fim-t">Não coube.</h2>
+    <p class="total"><b id="fim-pontos">0</b> pontos</p>
+    <p id="fim-recorde"></p>
+    <p id="fim-quem"></p>
+    <button type="button" class="bt forte" id="denovo">Joga de novo</button>
+    <button type="button" class="bt" id="desafia">Desafia alguém</button>
+    <a id="quiz" href="https://acertei.peneiragrupos.com.br/#eu" target="_blank" rel="noopener">E você, qual desses é? Faz o quiz</a>
+  </div>
+</section>
+<section id="manda" hidden role="dialog" aria-label="Desafiar alguém">
+  <div class="cartao">
+    <img id="previa" alt="Imagem do desafio com a sua caixa e os seus pontos" width="1080" height="1920">
+    <p id="dica" role="status"></p>
+    <a class="bt forte" id="zap" target="_blank" rel="noopener">Mandar no WhatsApp</a>
+    <div class="dupla"><button type="button" class="bt" id="salva">Salvar imagem</button><button type="button" class="bt" id="copia">Copiar texto</button></div>
+    <button type="button" class="leve" id="volta">Voltar</button>
+  </div>
+</section>
+<noscript><p>Este jogo precisa do JavaScript ligado.</p></noscript>
+<script src="js/medir.js"></script>
+<script src="js/fisica.js"></script>
+<script src="js/partida.js"></script>
+<script src="js/bonecos.js"></script>
+<script src="js/som.js"></script>
+<script src="js/tela.js"></script>
+</body>
+</html>

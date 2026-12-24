@@ -243,6 +243,9 @@
     const arte = r ? boneco(feito, r, "") : pacote({ ...k.capa, cor: COR[k.capa.cor], fita: k.capa.cor === "amarelo" ? COR.coral : COR.amarelo });
     return `<button type="button" class="quiz" data-ir="${k.ir}" style="--c:${k.fundo}"><span><h3>${esc(k.titulo)}</h3><p>${r ? `Você é <b>${esc(r.titulo)}</b>. Quer refazer?` : esc(k.chamada)}</p></span>${arte}</button>`;
   }
+  /* o joguinho é extra: fica depois dos quizzes e nunca antes do presente */
+  const JOGO = noAr() ? "jogo/" : "jogo/index.html";
+  const jogoHTML = () => `<a class="quiz jogar" href="${JOGO}" style="--c:#FFD66B"><span><h3>Cabe Mais Um</h3><p>Um joguinho pra descansar das perguntas. Dois iguais viram outro.</p></span>${pacote({ fase: 0, olhos: "riso", boca: "aberto" })}</a>`;
   const vivo = (o) => pacote({ ...o, classe: "vivo" });
 
   /* o botão voltar do celular volta uma pergunta em vez de sair do site */
@@ -271,6 +274,7 @@
   <h2>${tem ? `Sua coleção: ${tem} de ${com.length}` : "Já que você tá aqui"}</h2>
   <div class="quizzes">
     ${capas().map(capaHTML).join("")}
+    ${jogoHTML()}
   </div>
 </div></section>
 <footer class="rodape"><p>${temComissao() ? avisoAfiliado() : "Nada do que você responde aqui sai do seu aparelho."}</p>${avisoPixel()}</footer>`, foco);
@@ -740,7 +744,7 @@ ${dupla}${compartilhar("Marca quem é igualzinho", "A imagem já vai no tamanho 
   function maisUm() {
     const c = colecao(), atual = E.modo === "quiz" ? E.quiz : E.modo;
     const fila = capas().filter((k) => k.slug !== atual && !(atual === "eu" && k.slug === "desafio")).sort((x, y) => !!c[x.slug] - !!c[y.slug]).slice(0, 3);
-    return `<section class="faixa papel"><div><h2>Só mais um</h2><div class="quizzes" style="margin-top:22px">${fila.map(capaHTML).join("")}</div><button type="button" class="leve" data-ir="inicio" style="margin-top:20px">Ver todos os quizzes</button></div></section>`;
+    return `<section class="faixa papel"><div><h2>Só mais um</h2><div class="quizzes" style="margin-top:22px">${fila.map(capaHTML).join("")}</div><button type="button" class="leve" data-ir="inicio" style="margin-top:20px">Ver todos os quizzes</button><p class="convite">Cansou de pergunta? <a class="leve" href="${JOGO}">Joga Cabe Mais Um</a></p></div></section>`;
   }
 
   /* ---------- desafio e indireta ---------- */
