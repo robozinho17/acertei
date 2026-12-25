@@ -717,7 +717,7 @@ ${proximo(eu ? `<button type="button" class="bt forte" data-ir="inicio">Escolher
     const el = $(alvo), topo = $(".res-topo"); if (!el || !topo) return;
     topo.insertAdjacentHTML("beforeend", `<button type="button" class="bt forte descer" id="descer">${esc(texto)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg></button>`);
     const b = $("#descer"); b.onclick = () => { medir("desceu"); el.scrollIntoView({ behavior: calmo() ? "auto" : "smooth" }); };
-    new IntersectionObserver((v, o) => { if (!b.isConnected) return o.disconnect(); const e = v[v.length - 1], some = e.isIntersecting || e.boundingClientRect.top < 0; b.classList.toggle("some", some); b.inert = some; }, { rootMargin: "0px 0px -35% 0px" }).observe(el);
+    new IntersectionObserver((v, o) => { if (!b.isConnected) return o.disconnect(); const e = v[v.length - 1], some = e.isIntersecting || e.boundingClientRect.top < 0; b.classList.toggle("some", some); b.inert = some; }, { rootMargin: "99999px 0px -35% 0px" }).observe(el);
   }
   function acoesEu() {
     const ind = `<div class="acao" style="--c:#FFD66B"><h3>Manda a indireta</h3><p>A pessoa abre um link com o seu perfil e o presente que você quer. Você não pediu nada, foi o teste.</p><p id="qual"></p><a class="bt forte" id="indireta" target="_blank" rel="noopener">Mandar no WhatsApp</a></div>`;
@@ -740,12 +740,15 @@ ${dupla}${compartilhar("Marca quem é igualzinho", "A imagem já vai no tamanho 
     ligaIr(); if (presente) { preso = false; ligaTurma(); } descer("Com quem você combina?", "#sec-dupla");
     prepararImagem(a, r, q.eusou, r.texto, `${q.convite.replace("{titulo}", r.titulo)} ${base()}#${q.slug}`);
   }
-  /* no fim de qualquer quiz: puxa primeiro o que a pessoa ainda não fez */
+  const INSTA = "https://www.instagram.com/souacertei/";
+  /* no fim de qualquer quiz: puxa primeiro o que a pessoa ainda não fez, e por último o Instagram */
   function maisUm() {
     const c = colecao(), atual = E.modo === "quiz" ? E.quiz : E.modo;
     const fila = capas().filter((k) => k.slug !== atual && !(atual === "eu" && k.slug === "desafio")).sort((x, y) => !!c[x.slug] - !!c[y.slug]).slice(0, 3);
-    return `<section class="faixa papel"><div><h2>Só mais um</h2><div class="quizzes" style="margin-top:22px">${fila.map(capaHTML).join("")}</div><button type="button" class="leve" data-ir="inicio" style="margin-top:20px">Ver todos os quizzes</button><p class="convite">Cansou de pergunta? <a class="leve" href="${JOGO}">Joga Cabe Mais Um</a></p></div></section>`;
+    return `<section class="faixa papel"><div><h2>Só mais um</h2><div class="quizzes" style="margin-top:22px">${fila.map(capaHTML).join("")}</div><button type="button" class="leve" data-ir="inicio" style="margin-top:20px">Ver todos os quizzes</button><p class="convite">Cansou de pergunta? <a class="leve" href="${JOGO}">Joga Cabe Mais Um</a></p></div></section>
+<section class="faixa"><div><h2>A turma continua no Instagram</h2><p class="apoio">Todo dia tem desenho novo. E quase sempre parece alguém que você conhece.</p><div class="botoes"><a class="bt" href="${INSTA}" target="_blank" rel="noopener" data-insta>Seguir o @souacertei</a></div></div></section>`;
   }
+  document.addEventListener("click", (e) => { if (e.target.closest?.("[data-insta]")) medir("instagram"); });
 
   /* ---------- desafio e indireta ---------- */
   function chegada(alvo, nome) {

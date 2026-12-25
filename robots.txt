@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://acertei.peneiragrupos.com.br/sitemap.xml
